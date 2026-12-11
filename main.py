@@ -2,7 +2,7 @@
 
 Workshop notes
 --------------
-Fourteen candidates were drafted across the recognisable beats of the
+Seventeen candidates were drafted across the recognisable beats of the
 moment (the hurried goodbye text, the brightness panic, bargaining with
 the charger, triage-closing apps, memorising codes and directions, the
 1%-lasts-forever paradox) and scored against the published judge brief:
@@ -52,15 +52,41 @@ CANDIDATES = [
      "movie medic, and it flatlined during the speech.", 5, 4, 4, 3),
     ("At 1% in the checkout queue, I held my phone like a newborn "
      "and prayed the QR code had one scan left.", 5, 3, 5, 3),
+    # Second workshop pass: three fresh angles tested against the winner.
+    # None beats it -- the screenshot and charger ones are vivid but
+    # narrower, and the notes-app one needs its setup explained.
+    ("At 1% I screenshot everything, including a photo of the charger "
+     "I was about to go looking for.", 5, 4, 4, 4),
+    ("My phone died at 1% right after I typed my address into Notes, "
+     "so now I live wherever the bus stops.", 5, 4, 5, 3),
+    ("At 1% every power bank in the room suddenly belonged to "
+     "someone braver than me.", 4, 4, 5, 5),
 ]
 
 
 def pick() -> str:
-    """Return the highest-scoring candidate, gate-checked."""
+    """Return the highest-scoring candidate, gate-checked.
+
+    Selection rationale, sharpened after the second workshop pass:
+    the winner is the only candidate scoring 5 on all four axes.
+    It also passes a stricter test the runners-up fail -- delete
+    any single word and the joke breaks: "frantically" carries
+    the panic, "honest" carries the turn, and "sent" is the
+    reveal that the lie never actually left the phone. The
+    brightness-rumour runner-up is prettier, but it is about
+    dimming a screen; the winner is about being caught.
+    """
+    # Every workshop candidate must itself be gate-legal, so the
+    # scoring table can never smuggle in an ineligible winner.
+    for text, *_scores in CANDIDATES:
+        assert "\n" not in text, f"candidate is not one line: {text!r}"
+        assert 1 <= len(text) <= 140, f"candidate over gate: {text!r}"
+        assert text == text.strip(), f"candidate padded: {text!r}"
     line = max(CANDIDATES, key=lambda c: sum(c[1:]))[0]
     assert "\n" not in line, "entry must be a single line"
     assert 1 <= len(line) <= 140, f"entry is {len(line)} chars, gate is 1-140"
     assert line.strip(), "entry must not be only whitespace"
+    assert "1%" in line, "entry must name the 1% moment"
     return line
 
 
